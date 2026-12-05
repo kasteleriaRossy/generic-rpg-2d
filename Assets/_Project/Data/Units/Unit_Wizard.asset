@@ -86,3 +86,4 @@ MonoBehaviour:
   spriteOffsetY: 0
   shadowScale: {x: 1.75, y: 0.8}
   shadowOffsetY: 0.05
+  overheadAnchorOffset: {x: 0, y: 1.9}

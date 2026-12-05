@@ -64,6 +64,9 @@ namespace RpgProject.Battle.Data
         [Tooltip("Deslocamento vertical da sombra.")]
         [SerializeField] private float shadowOffsetY = 0.05f;
 
+        [Tooltip("Posição local (X, Y) do ponto acima da cabeça para setas de turno/alvo e barra de HP. Pode ser ajustada visualmente arrastando o OverheadAnchor na cena!")]
+        [SerializeField] private Vector2 overheadAnchorOffset = new(0f, 1.85f);
+
         public string UnitId => unitId;
         public string DisplayName => displayName;
         public Sprite Portrait => portrait;
@@ -84,6 +87,12 @@ namespace RpgProject.Battle.Data
         public float SpriteOffsetY => spriteOffsetY;
         public Vector2 ShadowScale => shadowScale;
         public float ShadowOffsetY => shadowOffsetY;
+        public Vector2 OverheadAnchorOffset => overheadAnchorOffset;
+
+        public void SetOverheadAnchorOffset(Vector2 newOffset)
+        {
+            overheadAnchorOffset = newOffset;
+        }
 
         public ElementAffinity GetAffinity(ElementType element)
         {
@@ -139,13 +148,15 @@ namespace RpgProject.Battle.Data
             Vector2 shadowSize,
             float shadowY,
             float spriteY,
-            float scale = 1f)
+            float scale = 1f,
+            Vector2? overheadOffset = null)
         {
             animationClips = clips ?? new List<SpriteSheetAnimator.SpriteAnimationClip>();
             shadowScale = shadowSize;
             shadowOffsetY = shadowY;
             spriteOffsetY = spriteY;
             visualScale = scale;
+            overheadAnchorOffset = overheadOffset ?? new Vector2(0f, 1.85f);
         }
     }
 }

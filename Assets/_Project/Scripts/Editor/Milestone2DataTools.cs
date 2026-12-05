@@ -31,6 +31,7 @@ namespace RpgProject.EditorTools
         private const string WizardSheet = ArtRoot + "/char/Wizard/sprite-sheet-161x106.png";
         private const string WizardFace = ArtRoot + "/char/Wizard/faceset.png";
         private const string GiantSheet = ArtRoot + "/monster/giant/sprite-sheet-385x318.png";
+        private const string GiantPortrait = ArtRoot + "/monster/giant.png";
         private const string BatSheet = ArtRoot + "/monster/bat/sprite-sheet-2-121x89.png";
         private const string ArrowDownPath = ArtRoot + "/HUD/arrow-down.png";
 
@@ -115,7 +116,8 @@ namespace RpgProject.EditorTools
                     shadowSize: new Vector2(1.9f, 0.85f),
                     shadowY: 0.05f,
                     spriteY: 0f,
-                    scale: 1f);
+                    scale: 1f,
+                    overheadOffset: new Vector2(0f, 1.85f));
             });
 
             UnitDataSO paladin = CreateOrUpdateAsset<UnitDataSO>($"{DataRoot}/Units/Unit_Paladin.asset", u =>
@@ -138,7 +140,8 @@ namespace RpgProject.EditorTools
                     shadowSize: new Vector2(1.85f, 0.85f),
                     shadowY: 0.05f,
                     spriteY: 0f,
-                    scale: 1f);
+                    scale: 1f,
+                    overheadOffset: new Vector2(0f, 1.75f));
             });
 
             UnitDataSO wizard = CreateOrUpdateAsset<UnitDataSO>($"{DataRoot}/Units/Unit_Wizard.asset", u =>
@@ -161,14 +164,16 @@ namespace RpgProject.EditorTools
                     shadowSize: new Vector2(1.75f, 0.8f),
                     shadowY: 0.05f,
                     spriteY: 0f,
-                    scale: 1f);
+                    scale: 1f,
+                    overheadOffset: new Vector2(0f, 1.90f));
             });
 
+            Sprite giantPortraitSprite = AssetDatabase.LoadAssetAtPath<Sprite>(GiantPortrait);
             UnitDataSO giant = CreateOrUpdateAsset<UnitDataSO>($"{DataRoot}/Units/Unit_Giant.asset", u =>
             {
                 u.ConfigureStats(
                     "giant", "Gigante Ciclope", TeamSide.Enemies,
-                    giantSprites.Length > 0 ? giantSprites[0] : null,
+                    giantPortraitSprite != null ? giantPortraitSprite : (giantSprites.Length > 0 ? giantSprites[0] : null),
                     hp: 260, mp: 30, atk: 36, magAtk: 24, def: 18, magDef: 10, spd: 7,
                     unitWeaknesses: new List<ElementType> { ElementType.Fire, ElementType.Holy },
                     unitResistances: new List<ElementType> { ElementType.Physical },
@@ -184,7 +189,8 @@ namespace RpgProject.EditorTools
                     shadowSize: new Vector2(4.2f, 1.4f),
                     shadowY: 0.15f,
                     spriteY: 0f,
-                    scale: 1f);
+                    scale: 1f,
+                    overheadOffset: new Vector2(0.10f, 3.45f));
             });
 
             UnitDataSO yellowBat = CreateOrUpdateAsset<UnitDataSO>($"{DataRoot}/Units/Unit_YellowBat.asset", u =>
@@ -206,7 +212,8 @@ namespace RpgProject.EditorTools
                     shadowSize: new Vector2(1.35f, 0.7f),
                     shadowY: 0f,
                     spriteY: 0.7f,
-                    scale: 1f);
+                    scale: 1f,
+                    overheadOffset: new Vector2(0f, 2.05f));
             });
 
             // 4. Encounters (demonstrating dynamic backgrounds, bosses, and 6-enemy swarms!)

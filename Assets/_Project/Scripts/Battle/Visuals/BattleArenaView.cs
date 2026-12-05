@@ -25,6 +25,9 @@ namespace RpgProject.Battle.Visuals
         [Tooltip("Seta ou marcador exibido sob o combatente que está agindo no turno atual.")]
         [SerializeField] private Sprite activeTurnMarkerSprite;
 
+        [Tooltip("Material URP 2D com shader de outline branco para seleção de alvo.")]
+        [SerializeField] private Material unitOutlineMaterial;
+
         private readonly Dictionary<BattleUnit, BattleUnitView> _unitViews = new();
         private BattleController _controller;
 
@@ -32,12 +35,33 @@ namespace RpgProject.Battle.Visuals
             SpriteRenderer bgRenderer,
             Transform container,
             Sprite shadowSprite,
-            Sprite turnMarkerSprite)
+            Sprite turnMarkerSprite,
+            Material outlineMaterial = null)
         {
             backgroundRenderer = bgRenderer;
             unitsContainer = container;
             contactShadowSprite = shadowSprite;
             activeTurnMarkerSprite = turnMarkerSprite;
+            if (outlineMaterial != null)
+            {
+                unitOutlineMaterial = outlineMaterial;
+            }
+        }
+
+        public void SetOutlineMaterial(Material outlineMaterial)
+        {
+            unitOutlineMaterial = outlineMaterial;
+        }
+
+        public void ClearAllTargetHighlights()
+        {
+            foreach (BattleUnitView view in _unitViews.Values)
+            {
+                if (view != null)
+                {
+                    view.SetTargetHighlighted(false);
+                }
+            }
         }
 
         public void Bind(BattleController controller)
@@ -146,7 +170,7 @@ namespace RpgProject.Battle.Visuals
             unitGo.transform.position = worldPos;
 
             BattleUnitView view = unitGo.AddComponent<BattleUnitView>();
-            view.Initialize(unit, contactShadowSprite, activeTurnMarkerSprite, scaleMultiplier);
+            view.Initialize(unit, contactShadowSprite, activeTurnMarkerSprite, scaleMultiplier, unitOutlineMaterial);
             _unitViews[unit] = view;
         }
 

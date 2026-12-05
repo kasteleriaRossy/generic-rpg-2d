@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.UnitDataSO
   unitId: giant
   displayName: Gigante Ciclope
-  portrait: {fileID: 2039610137, guid: 551098a5835dab5408c36e5a62dca533, type: 3}
+  portrait: {fileID: -7992795678392965532, guid: 03444cc810f023840a175e962e908f1c, type: 3}
   defaultSide: 1
   maxHp: 260
   maxMp: 30
@@ -81,3 +81,4 @@ MonoBehaviour:
   spriteOffsetY: 0
   shadowScale: {x: 4.2, y: 1.4}
   shadowOffsetY: 0.15
+  overheadAnchorOffset: {x: 0.1, y: 2.61}
