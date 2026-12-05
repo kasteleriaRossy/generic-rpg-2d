@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using RpgProject.Battle.Data;
 using RpgProject.Battle.Logic;
 using RpgProject.Battle.Visuals;
 using RpgProject.Core;
@@ -26,6 +27,7 @@ namespace RpgProject.Battle.UI
         private bool _isMultiTarget;
         private int _selectedIndex;
         private int _ignoreInputFrames;
+        private SkillDataSO _previewSkill;
         private Action<List<BattleUnit>> _onConfirmed;
         private Action _onCancelled;
 
@@ -62,7 +64,8 @@ namespace RpgProject.Battle.UI
             TargetScope scope,
             BattleUnit actor,
             Action<List<BattleUnit>> onConfirmed,
-            Action onCancelled)
+            Action onCancelled,
+            SkillDataSO previewSkill = null)
         {
             if (battleController == null || actor == null)
             {
@@ -71,6 +74,7 @@ namespace RpgProject.Battle.UI
             }
 
             _candidates.Clear();
+            _previewSkill = previewSkill;
             _isMultiTarget = scope == TargetScope.AllEnemies || scope == TargetScope.AllAllies;
 
             switch (scope)
@@ -291,6 +295,7 @@ namespace RpgProject.Battle.UI
         private void EndSelectionInternal()
         {
             _isSelecting = false;
+            _previewSkill = null;
             _onConfirmed = null;
             _onCancelled = null;
             arenaView?.ClearAllTargetHighlights();
@@ -316,15 +321,22 @@ namespace RpgProject.Battle.UI
 
             if (_isMultiTarget)
             {
+                int weakCount = 0;
                 for (int i = 0; i < _candidates.Count; i++)
                 {
                     arenaView.GetView(_candidates[i])?.SetTargetHighlighted(true, outlineColor);
+                    if (_previewSkill != null && _previewSkill.Category != SkillCategory.Heal &&
+                        _candidates[i].Data.GetAffinity(_previewSkill.Element) == ElementAffinity.Weak)
+                    {
+                        weakCount++;
+                    }
                 }
 
                 if (promptBannerText != null)
                 {
                     string groupLabel = _candidates[0].Side == TeamSide.Enemies ? "TODOS OS INIMIGOS (AoE)" : "TODOS OS ALIADOS";
-                    promptBannerText.SetText($"ALVO: {groupLabel}   |   [Enter / Clique] Confirmar   [Esc / Botão Dir.] Voltar");
+                    string weakTag = weakCount > 0 ? $"  <color=#FFE64D>[{weakCount} FRAQUEZA!]</color>" : string.Empty;
+                    promptBannerText.SetText($"ALVO: {groupLabel}{weakTag}   |   [Enter / Clique] Confirmar   [Esc] Voltar");
                 }
             }
             else
@@ -334,9 +346,26 @@ namespace RpgProject.Battle.UI
 
                 if (promptBannerText != null)
                 {
-                    promptBannerText.SetText($"ALVO: {focused.DisplayName} (HP {focused.CurrentHp}/{focused.MaxHp})   |   [Setas / Mouse] Trocar   [Enter / Clique] Confirmar   [Esc] Voltar");
+                    string affinityTag = GetAffinityHintTag(focused);
+                    promptBannerText.SetText($"ALVO: {focused.DisplayName} (HP {focused.CurrentHp}/{focused.MaxHp}){affinityTag}   |   [Enter / Clique] Confirmar   [Esc] Voltar");
                 }
             }
+        }
+
+        private string GetAffinityHintTag(BattleUnit target)
+        {
+            if (_previewSkill == null || target == null || _previewSkill.Category == SkillCategory.Heal)
+            {
+                return string.Empty;
+            }
+
+            ElementAffinity affinity = target.Data.GetAffinity(_previewSkill.Element);
+            return affinity switch
+            {
+                ElementAffinity.Weak => "  <color=#FFE64D>[FRAQUEZA x1.5!]</color>",
+                ElementAffinity.Resistant => "  <color=#8FA3B8>[RESISTENTE]</color>",
+                _ => string.Empty
+            };
         }
     }
 }

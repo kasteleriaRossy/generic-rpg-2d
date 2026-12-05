@@ -29,6 +29,7 @@ MonoBehaviour:
   skills:
   - {fileID: 11400000, guid: 2c0e0723ca4cc8a42a85ddb22319f617, type: 2}
   - {fileID: 11400000, guid: 274d5596dce3ecd479b0e18de9ec21c2, type: 2}
+  - {fileID: 11400000, guid: 47c46629db2a9cf479dfc8d89f2fdfe2, type: 2}
   animationClips:
   - Name: Idle
     Frames:

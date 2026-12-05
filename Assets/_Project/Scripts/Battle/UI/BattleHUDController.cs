@@ -45,12 +45,22 @@ namespace RpgProject.Battle.UI
         [SerializeField] private TextMeshProUGUI submenuDescriptionText;
         [SerializeField] private List<SubmenuEntryButtonUI> submenuButtons = new();
 
-        [Header("Status Banner")]
+        [Header("Status Banner & End Overlay")]
         [SerializeField] private GameObject statusBannerRoot;
         [SerializeField] private TextMeshProUGUI statusBannerText;
+        [SerializeField] private BattleEndOverlayUI endOverlayUI;
+        [SerializeField] private BattleSandboxRunner sandboxRunner;
 
         private MenuLayer _currentLayer = MenuLayer.Hidden;
         private BattleUnit _lastDisplayedHero;
+        private int _turnsPlayed;
+        private int _partyDamageDealt;
+
+        public void SetEndOverlayReferences(BattleEndOverlayUI overlay, BattleSandboxRunner runner)
+        {
+            endOverlayUI = overlay;
+            sandboxRunner = runner;
+        }
 
         public void ConfigureReferences(
             BattleController controller,
@@ -104,11 +114,18 @@ namespace RpgProject.Battle.UI
             battleController.OnStateChanged += HandleStateChanged;
             battleController.OnActiveUnitChanged += HandleActiveUnitChanged;
             battleController.OnTurnOrderUpdated += HandleTurnOrderUpdated;
+            battleController.OnActionStarted += HandleActionStarted;
             battleController.OnUnitDamaged += HandleUnitStatsChanged;
             battleController.OnUnitHealed += HandleUnitHealed;
             battleController.OnUnitMpChanged += HandleUnitMpChanged;
             battleController.OnUnitDefeated += HandleUnitDefeated;
             battleController.OnBattleEnded += HandleBattleEnded;
+
+            if (endOverlayUI != null)
+            {
+                endOverlayUI.OnPrimaryClicked += HandleEndOverlayPrimary;
+                endOverlayUI.OnSecondaryClicked += HandleEndOverlaySecondary;
+            }
         }
 
         private void OnDisable()
@@ -122,11 +139,18 @@ namespace RpgProject.Battle.UI
             battleController.OnStateChanged -= HandleStateChanged;
             battleController.OnActiveUnitChanged -= HandleActiveUnitChanged;
             battleController.OnTurnOrderUpdated -= HandleTurnOrderUpdated;
+            battleController.OnActionStarted -= HandleActionStarted;
             battleController.OnUnitDamaged -= HandleUnitStatsChanged;
             battleController.OnUnitHealed -= HandleUnitHealed;
             battleController.OnUnitMpChanged -= HandleUnitMpChanged;
             battleController.OnUnitDefeated -= HandleUnitDefeated;
             battleController.OnBattleEnded -= HandleBattleEnded;
+
+            if (endOverlayUI != null)
+            {
+                endOverlayUI.OnPrimaryClicked -= HandleEndOverlayPrimary;
+                endOverlayUI.OnSecondaryClicked -= HandleEndOverlaySecondary;
+            }
         }
 
         private void Update()
@@ -184,6 +208,8 @@ namespace RpgProject.Battle.UI
 
         private void HandleBattleStarted(BattleEncounterSO encounter)
         {
+            _turnsPlayed = 0;
+            _partyDamageDealt = 0;
             _lastDisplayedHero = battleController.Heroes.Count > 0 ? battleController.Heroes[0] : null;
             if (_lastDisplayedHero != null)
             {
@@ -195,6 +221,7 @@ namespace RpgProject.Battle.UI
                 statusBannerRoot.SetActive(false);
             }
 
+            endOverlayUI?.Hide();
             targetSelector?.ForceClose();
         }
 
@@ -204,6 +231,8 @@ namespace RpgProject.Battle.UI
             {
                 return;
             }
+
+            _turnsPlayed++;
 
             if (activeUnit.Side == TeamSide.Heroes)
             {
@@ -216,6 +245,32 @@ namespace RpgProject.Battle.UI
             }
 
             RefreshTimeline();
+        }
+
+        private void HandleActionStarted(BattleCommand command)
+        {
+            if (command?.Actor == null)
+            {
+                return;
+            }
+
+            string announcement = command.ActionType switch
+            {
+                BattleActionType.Skill when command.Skill != null =>
+                    $"{command.Actor.DisplayName.ToUpperInvariant()} usou {command.Skill.DisplayName.ToUpperInvariant()}!",
+                BattleActionType.Defend =>
+                    $"{command.Actor.DisplayName.ToUpperInvariant()} assumiu postura de DEFESA (+MP)!",
+                BattleActionType.Item when command.Item != null =>
+                    $"{command.Actor.DisplayName.ToUpperInvariant()} usou {command.Item.DisplayName.ToUpperInvariant()}!",
+                BattleActionType.Flee =>
+                    $"{command.Actor.DisplayName.ToUpperInvariant()} tentou FUGIR...",
+                _ => string.Empty
+            };
+
+            if (!string.IsNullOrEmpty(announcement))
+            {
+                ShowStatusBanner(announcement);
+            }
         }
 
         private void HandleStateChanged(BattleState newState)
@@ -246,8 +301,13 @@ namespace RpgProject.Battle.UI
             turnTimelineUI?.Refresh(preview, battleController.AllUnits);
         }
 
-        private void HandleUnitStatsChanged(BattleUnit target, CombatResult _)
+        private void HandleUnitStatsChanged(BattleUnit target, CombatResult result)
         {
+            if (target != null && target.Side == TeamSide.Enemies && !result.IsHeal)
+            {
+                _partyDamageDealt += result.Amount;
+            }
+
             RefreshTimeline();
             activeHeroPanelUI?.Refresh();
         }
@@ -273,18 +333,53 @@ namespace RpgProject.Battle.UI
         private void HandleBattleEnded(BattleState endState)
         {
             CloseAllMenus();
-            string message = endState switch
+            if (statusBannerRoot != null)
             {
-                BattleState.Victory => "VITÓRIA!   Pressione [R] para jogar novamente ou [Tab] para outro encontro",
-                BattleState.Defeat => "DERROTA...   Pressione [R] para tentar novamente",
-                BattleState.Fled => "VOCÊ FUGIU DA BATALHA!   Pressione [R] para reiniciar ou [Tab] para outro encontro",
+                statusBannerRoot.SetActive(false);
+            }
+
+            if (endOverlayUI != null)
+            {
+                string encounterTitle = battleController.CurrentEncounter != null
+                    ? battleController.CurrentEncounter.EncounterName
+                    : "Batalha";
+                int surviving = battleController.GetAliveUnits(TeamSide.Heroes).Count;
+                int totalHeroes = battleController.Heroes.Count;
+
+                endOverlayUI.Show(
+                    endState,
+                    encounterTitle,
+                    _turnsPlayed,
+                    _partyDamageDealt,
+                    surviving,
+                    totalHeroes);
+                return;
+            }
+
+            string fallbackMessage = endState switch
+            {
+                BattleState.Victory => "VITÓRIA!",
+                BattleState.Defeat => "DERROTA...",
+                BattleState.Fled => "VOCÊ FUGIU DA BATALHA!",
                 _ => string.Empty
             };
 
-            if (!string.IsNullOrEmpty(message))
+            if (!string.IsNullOrEmpty(fallbackMessage))
             {
-                ShowStatusBanner(message);
+                ShowStatusBanner(fallbackMessage);
             }
+        }
+
+        private void HandleEndOverlayPrimary()
+        {
+            endOverlayUI?.Hide();
+            sandboxRunner?.RestartCurrentEncounter();
+        }
+
+        private void HandleEndOverlaySecondary()
+        {
+            endOverlayUI?.Hide();
+            sandboxRunner?.LoadNextEncounter();
         }
 
         private void RefreshTimeline()
@@ -496,7 +591,8 @@ namespace RpgProject.Battle.UI
                 skill.TargetScope,
                 actor,
                 targets => battleController.SubmitCommand(BattleCommand.UseSkill(actor, skill, targets)),
-                onCancelled: OpenSkillsSubmenu);
+                onCancelled: OpenSkillsSubmenu,
+                previewSkill: skill);
         }
 
         private void BeginItemTargetSelection(BattleUnit actor, ItemDataSO item)
