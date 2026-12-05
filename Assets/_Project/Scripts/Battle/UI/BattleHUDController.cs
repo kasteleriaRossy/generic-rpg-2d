@@ -55,6 +55,7 @@ namespace RpgProject.Battle.UI
         private BattleUnit _lastDisplayedHero;
         private int _turnsPlayed;
         private int _partyDamageDealt;
+        private BattleState _lastEndState = BattleState.Victory;
 
         public void SetEndOverlayReferences(BattleEndOverlayUI overlay, BattleSandboxRunner runner)
         {
@@ -332,6 +333,7 @@ namespace RpgProject.Battle.UI
 
         private void HandleBattleEnded(BattleState endState)
         {
+            _lastEndState = endState;
             CloseAllMenus();
             if (statusBannerRoot != null)
             {
@@ -346,13 +348,33 @@ namespace RpgProject.Battle.UI
                 int surviving = battleController.GetAliveUnits(TeamSide.Heroes).Count;
                 int totalHeroes = battleController.Heroes.Count;
 
+                bool fromOverworld = GameSessionManager.Instance != null && GameSessionManager.Instance.HasPendingEncounter;
+                string primaryLabel = "JOGAR NOVAMENTE";
+                string secondaryLabel = "PRÓXIMO ENCONTRO";
+
+                if (fromOverworld)
+                {
+                    if (endState == BattleState.Defeat)
+                    {
+                        primaryLabel = "TENTAR NOVAMENTE";
+                        secondaryLabel = "VOLTAR À VILA";
+                    }
+                    else
+                    {
+                        primaryLabel = "VOLTAR AO MAPA";
+                        secondaryLabel = "REVANCHE";
+                    }
+                }
+
                 endOverlayUI.Show(
                     endState,
                     encounterTitle,
                     _turnsPlayed,
                     _partyDamageDealt,
                     surviving,
-                    totalHeroes);
+                    totalHeroes,
+                    primaryLabel,
+                    secondaryLabel);
                 return;
             }
 
@@ -373,12 +395,43 @@ namespace RpgProject.Battle.UI
         private void HandleEndOverlayPrimary()
         {
             endOverlayUI?.Hide();
+
+            if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasPendingEncounter)
+            {
+                if (_lastEndState == BattleState.Defeat)
+                {
+                    GameSessionManager.Instance.RetryPendingEncounter();
+                }
+                else
+                {
+                    bool grantImmunity = _lastEndState == BattleState.Fled;
+                    GameSessionManager.Instance.ReturnToOverworld(grantImmunity, resetToCamp: false);
+                }
+
+                return;
+            }
+
             sandboxRunner?.RestartCurrentEncounter();
         }
 
         private void HandleEndOverlaySecondary()
         {
             endOverlayUI?.Hide();
+
+            if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasPendingEncounter)
+            {
+                if (_lastEndState == BattleState.Defeat)
+                {
+                    GameSessionManager.Instance.ReturnToOverworld(grantImmunity: true, resetToCamp: true);
+                }
+                else
+                {
+                    GameSessionManager.Instance.RetryPendingEncounter();
+                }
+
+                return;
+            }
+
             sandboxRunner?.LoadNextEncounter();
         }
 

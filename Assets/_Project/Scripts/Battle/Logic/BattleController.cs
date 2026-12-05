@@ -79,10 +79,30 @@ namespace RpgProject.Battle.Logic
 
         private void Start()
         {
+            if (GameSessionManager.Instance != null && GameSessionManager.Instance.HasPendingEncounter)
+            {
+                StartBattleFromSession(GameSessionManager.Instance);
+                return;
+            }
+
             if (autoStartOnPlay && defaultEncounter != null && defaultParty.Count > 0)
             {
                 StartBattle(defaultParty, defaultEncounter, defaultItems);
             }
+        }
+
+        private void StartBattleFromSession(GameSessionManager session)
+        {
+            var partyData = new List<UnitDataSO>(session.PartyStates.Count);
+            for (int i = 0; i < session.PartyStates.Count; i++)
+            {
+                if (session.PartyStates[i]?.UnitData != null)
+                {
+                    partyData.Add(session.PartyStates[i].UnitData);
+                }
+            }
+
+            StartBattle(partyData, session.PendingEncounter, session.InventoryStacks, session.PartyStates);
         }
 
         public void ConfigureSandbox(
@@ -100,7 +120,8 @@ namespace RpgProject.Battle.Logic
         public void StartBattle(
             IReadOnlyList<UnitDataSO> partyData,
             BattleEncounterSO encounter,
-            IReadOnlyList<ItemStack> startingItems)
+            IReadOnlyList<ItemStack> startingItems,
+            IReadOnlyList<PartyMemberState> savedPartyStates = null)
         {
             if (_executionRoutine != null)
             {
@@ -126,6 +147,11 @@ namespace RpgProject.Battle.Logic
                     }
 
                     BattleUnit hero = new(partyData[i], TeamSide.Heroes, i);
+                    if (savedPartyStates != null && i < savedPartyStates.Count && savedPartyStates[i] != null)
+                    {
+                        hero.SetInitialResources(savedPartyStates[i].CurrentHp, savedPartyStates[i].CurrentMp);
+                    }
+
                     _heroes.Add(hero);
                     _allUnits.Add(hero);
                 }
@@ -378,6 +404,7 @@ namespace RpgProject.Battle.Logic
                 return false;
             }
 
+            GameSessionManager.Instance?.SyncPostBattleState(BattleState.Fled, _heroes, _inventory.Stacks);
             SetState(BattleState.Fled);
             OnBattleEnded?.Invoke(BattleState.Fled);
             return true;
@@ -390,6 +417,7 @@ namespace RpgProject.Battle.Logic
 
             if (!anyEnemyAlive)
             {
+                GameSessionManager.Instance?.SyncPostBattleState(BattleState.Victory, _heroes, _inventory.Stacks);
                 SetState(BattleState.Victory);
                 OnBattleEnded?.Invoke(BattleState.Victory);
                 return true;
@@ -397,6 +425,7 @@ namespace RpgProject.Battle.Logic
 
             if (!anyHeroAlive)
             {
+                GameSessionManager.Instance?.SyncPostBattleState(BattleState.Defeat, _heroes, _inventory.Stacks);
                 SetState(BattleState.Defeat);
                 OnBattleEnded?.Invoke(BattleState.Defeat);
                 return true;
