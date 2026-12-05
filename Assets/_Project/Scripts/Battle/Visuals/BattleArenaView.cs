@@ -28,6 +28,9 @@ namespace RpgProject.Battle.Visuals
         [Tooltip("Material URP 2D com shader de outline branco para seleção de alvo.")]
         [SerializeField] private Material unitOutlineMaterial;
 
+        [Tooltip("Sprite branco sólido usado pelas barras de HP em World Space.")]
+        [SerializeField] private Sprite solidWhiteSprite;
+
         private readonly Dictionary<BattleUnit, BattleUnitView> _unitViews = new();
         private BattleController _controller;
 
@@ -36,7 +39,8 @@ namespace RpgProject.Battle.Visuals
             Transform container,
             Sprite shadowSprite,
             Sprite turnMarkerSprite,
-            Material outlineMaterial = null)
+            Material outlineMaterial = null,
+            Sprite whiteSprite = null)
         {
             backgroundRenderer = bgRenderer;
             unitsContainer = container;
@@ -46,6 +50,15 @@ namespace RpgProject.Battle.Visuals
             {
                 unitOutlineMaterial = outlineMaterial;
             }
+            if (whiteSprite != null)
+            {
+                solidWhiteSprite = whiteSprite;
+            }
+        }
+
+        public void SetSolidWhiteSprite(Sprite whiteSprite)
+        {
+            solidWhiteSprite = whiteSprite;
         }
 
         public void SetOutlineMaterial(Material outlineMaterial)
@@ -81,6 +94,7 @@ namespace RpgProject.Battle.Visuals
             _controller.OnActiveUnitChanged += HandleActiveUnitChanged;
             _controller.OnActionStarted += HandleActionStarted;
             _controller.OnUnitDamaged += HandleUnitDamaged;
+            _controller.OnUnitHealed += HandleUnitHealed;
             _controller.OnUnitDefeated += HandleUnitDefeated;
         }
 
@@ -103,6 +117,7 @@ namespace RpgProject.Battle.Visuals
             controller.OnActiveUnitChanged -= HandleActiveUnitChanged;
             controller.OnActionStarted -= HandleActionStarted;
             controller.OnUnitDamaged -= HandleUnitDamaged;
+            controller.OnUnitHealed -= HandleUnitHealed;
             controller.OnUnitDefeated -= HandleUnitDefeated;
         }
 
@@ -170,7 +185,7 @@ namespace RpgProject.Battle.Visuals
             unitGo.transform.position = worldPos;
 
             BattleUnitView view = unitGo.AddComponent<BattleUnitView>();
-            view.Initialize(unit, contactShadowSprite, activeTurnMarkerSprite, scaleMultiplier, unitOutlineMaterial);
+            view.Initialize(unit, contactShadowSprite, activeTurnMarkerSprite, scaleMultiplier, unitOutlineMaterial, solidWhiteSprite);
             _unitViews[unit] = view;
         }
 
@@ -227,12 +242,30 @@ namespace RpgProject.Battle.Visuals
 
         private void HandleUnitDamaged(BattleUnit target, CombatResult result)
         {
-            GetView(target)?.PlayHitFeedback();
+            BattleUnitView view = GetView(target);
+            if (view != null)
+            {
+                view.PlayHitFeedback();
+                view.SyncHealthBar();
+            }
+        }
+
+        private void HandleUnitHealed(BattleUnit target, int amount)
+        {
+            if (amount > 0)
+            {
+                GetView(target)?.SyncHealthBar();
+            }
         }
 
         private void HandleUnitDefeated(BattleUnit target)
         {
-            GetView(target)?.SetDefeatedState();
+            BattleUnitView view = GetView(target);
+            if (view != null)
+            {
+                view.SyncHealthBar();
+                view.SetDefeatedState();
+            }
         }
     }
 }

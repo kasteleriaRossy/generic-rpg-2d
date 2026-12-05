@@ -8,13 +8,20 @@ namespace RpgProject.Battle.Logic
     {
         public readonly int Amount;
         public readonly bool IsHeal;
+        public readonly ElementType Element;
         public readonly ElementAffinity Affinity;
         public readonly bool ReducedByGuard;
 
-        public CombatResult(int amount, bool isHeal, ElementAffinity affinity, bool reducedByGuard)
+        public CombatResult(
+            int amount,
+            bool isHeal,
+            ElementAffinity affinity,
+            bool reducedByGuard,
+            ElementType element = ElementType.Physical)
         {
             Amount = amount;
             IsHeal = isHeal;
+            Element = element;
             Affinity = affinity;
             ReducedByGuard = reducedByGuard;
         }
@@ -42,7 +49,7 @@ namespace RpgProject.Battle.Logic
             {
                 float healRaw = skill.Power + attacker.MagicAttack * 1.15f;
                 int healAmount = Mathf.Max(1, Mathf.RoundToInt(healRaw * Random.Range(0.95f, 1.05f)));
-                return new CombatResult(healAmount, isHeal: true, ElementAffinity.Neutral, reducedByGuard: false);
+                return new CombatResult(healAmount, isHeal: true, ElementAffinity.Neutral, reducedByGuard: false, skill.Element);
             }
 
             bool isMagical = skill.Category == SkillCategory.Magical;
@@ -67,7 +74,7 @@ namespace RpgProject.Battle.Logic
             }
 
             int roundedDamage = Mathf.Max(1, Mathf.RoundToInt(finalDamage));
-            return new CombatResult(roundedDamage, isHeal: false, affinity, guarded);
+            return new CombatResult(roundedDamage, isHeal: false, affinity, guarded, skill.Element);
         }
 
         public static int CalculateGuardMpRecovery(BattleUnit unit)

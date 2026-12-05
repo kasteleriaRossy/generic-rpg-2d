@@ -25,6 +25,7 @@ namespace RpgProject.Battle.Visuals
         private SpriteSheetAnimator _animator;
         private Transform _visualTransform;
         private Transform _overheadAnchor;
+        private WorldHealthBar _worldHealthBar;
         private GameObject _activeTurnMarker;
         private GameObject _targetMarker;
         private MaterialPropertyBlock _mpb;
@@ -45,7 +46,8 @@ namespace RpgProject.Battle.Visuals
             Sprite shadowSprite,
             Sprite markerSprite,
             float scaleMultiplier = 1f,
-            Material outlineMaterial = null)
+            Material outlineMaterial = null,
+            Sprite solidWhiteSprite = null)
         {
             _unit = unit;
             _mpb = new MaterialPropertyBlock();
@@ -103,11 +105,23 @@ namespace RpgProject.Battle.Visuals
             anchorGo.transform.localPosition = new Vector3(offset.x * finalScale, offset.y * finalScale, 0f);
             _overheadAnchor = anchorGo.transform;
 
+            // Mockup-style floating HP bar directly at OverheadAnchor
+            if (solidWhiteSprite != null)
+            {
+                GameObject hpBarGo = new("WorldHealthBar");
+                hpBarGo.transform.SetParent(_overheadAnchor, false);
+                hpBarGo.transform.localPosition = Vector3.zero;
+                _worldHealthBar = hpBarGo.AddComponent<WorldHealthBar>();
+                float barWidth = data.MaxHp >= 240 ? 1.85f : 1.15f;
+                _worldHealthBar.Initialize(solidWhiteSprite, barWidth, 0.14f);
+                _worldHealthBar.SetNormalizedHpImmediate(unit.NormalizedHp);
+            }
+
             if (markerSprite != null)
             {
                 _activeTurnMarker = new GameObject("ActiveTurnMarker");
                 _activeTurnMarker.transform.SetParent(_overheadAnchor, false);
-                _activeTurnMarker.transform.localPosition = Vector3.zero;
+                _activeTurnMarker.transform.localPosition = new Vector3(0f, 0.34f, 0f);
                 _activeTurnMarker.transform.localScale = new Vector3(1.5f, 1.5f, 1f);
 
                 SpriteRenderer markerSr = _activeTurnMarker.AddComponent<SpriteRenderer>();
@@ -118,7 +132,7 @@ namespace RpgProject.Battle.Visuals
 
                 _targetMarker = new GameObject("TargetSelectionMarker");
                 _targetMarker.transform.SetParent(_overheadAnchor, false);
-                _targetMarker.transform.localPosition = new Vector3(0f, 0.14f, 0f);
+                _targetMarker.transform.localPosition = new Vector3(0f, 0.44f, 0f);
                 _targetMarker.transform.localScale = new Vector3(1.85f, 1.85f, 1f);
 
                 SpriteRenderer targetSr = _targetMarker.AddComponent<SpriteRenderer>();
@@ -134,14 +148,42 @@ namespace RpgProject.Battle.Visuals
             if (_activeTurnMarker != null && _isActiveTurn)
             {
                 float bob = Mathf.Sin(Time.time * 7f) * 0.08f;
-                _activeTurnMarker.transform.localPosition = new Vector3(0f, bob, 0f);
+                _activeTurnMarker.transform.localPosition = new Vector3(0f, 0.34f + bob, 0f);
             }
 
             if (_targetMarker != null && _isTargetHighlighted)
             {
                 float bob = Mathf.Sin(Time.time * 10f) * 0.10f;
-                _targetMarker.transform.localPosition = new Vector3(0f, 0.14f + bob, 0f);
+                _targetMarker.transform.localPosition = new Vector3(0f, 0.44f + bob, 0f);
             }
+        }
+
+        public void SyncHealthBar()
+        {
+            if (_worldHealthBar != null && _unit != null)
+            {
+                _worldHealthBar.UpdateNormalizedHp(_unit.NormalizedHp);
+            }
+        }
+
+        public Vector3 GetBodyCenterWorldPosition()
+        {
+            if (_overheadAnchor != null)
+            {
+                return Vector3.Lerp(transform.position, _overheadAnchor.position, 0.52f);
+            }
+
+            return transform.position + Vector3.up * 0.9f;
+        }
+
+        public Vector3 GetPopupSpawnWorldPosition()
+        {
+            if (_overheadAnchor != null)
+            {
+                return _overheadAnchor.position + new Vector3(0f, 0.36f, 0f);
+            }
+
+            return transform.position + Vector3.up * 2.0f;
         }
 
         private void OnDrawGizmos()
