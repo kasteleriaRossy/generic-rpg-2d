@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051e7a92e70f776439865f79b853fa51, type: 3}
+  m_Name: Unit_Paladin
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.UnitDataSO
+  unitId: paladin
+  displayName: Curandeira
+  portrait: {fileID: 2833711274697811677, guid: 12259264df10e584b90917d8eddd9810, type: 3}
+  defaultSide: 0
+  maxHp: 175
+  maxMp: 55
+  attack: 24
+  magicAttack: 30
+  defense: 16
+  magicDefense: 22
+  speed: 14
+  weaknesses: 05000000i
+  resistances: 04000000i
+  basicAttack: {fileID: 11400000, guid: 4673304fecdedf245bc96f23e200ce7d, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 2c0e0723ca4cc8a42a85ddb22319f617, type: 2}
+  - {fileID: 11400000, guid: 274d5596dce3ecd479b0e18de9ec21c2, type: 2}
+  animationClips:
+  - Name: Idle
+    Frames:
+    - {fileID: -576319698, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1824073840, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -839812432, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1304525242, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 110708197, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1150813121, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1982123830, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -384252205, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    FramesPerSecond: 8
+    Loop: 1
+  - Name: Attack
+    Frames:
+    - {fileID: -1360935296, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -137492599, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1885383647, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -530461206, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 930296592, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1257255499, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1290814679, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -184188553, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1412430111, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1009952265, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    FramesPerSecond: 14
+    Loop: 0
+  - Name: Hit
+    Frames:
+    - {fileID: 861727097, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -633878394, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1508127085, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1438986089, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 777120959, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    FramesPerSecond: 10
+    Loop: 0
+  - Name: Cast
+    Frames:
+    - {fileID: -1624003844, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 566994258, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1187225119, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1860410670, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1816515743, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -923645027, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -599070394, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -110268286, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 570147726, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 2070716190, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1406850478, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -915278835, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -989092871, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 794689811, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1824500351, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: -1869413655, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    - {fileID: 1312563692, guid: d4197341d09fc084b9edcabc28b0b9af, type: 3}
+    FramesPerSecond: 14
+    Loop: 0
+  visualScale: 1
+  spriteOffsetY: 0
+  shadowScale: {x: 1.85, y: 0.85}
+  shadowOffsetY: 0.05

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051e7a92e70f776439865f79b853fa51, type: 3}
+  m_Name: Unit_Knight
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.UnitDataSO
+  unitId: knight
+  displayName: Cavaleiro
+  portrait: {fileID: 2833711274697811677, guid: 6a156941094991642ab7e96cca34bc6c, type: 3}
+  defaultSide: 0
+  maxHp: 220
+  maxMp: 32
+  attack: 34
+  magicAttack: 14
+  defense: 24
+  magicDefense: 14
+  speed: 12
+  weaknesses: 03000000i
+  resistances: 00000000i
+  basicAttack: {fileID: 11400000, guid: 9480b504e6ec17b4c9cb19413d9bb427, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 31b0c639242047048b0e90fc6d875c26, type: 2}
+  animationClips:
+  - Name: Idle
+    Frames:
+    - {fileID: 735982864, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 586096197, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1940869314, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1299954507, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 360624704, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 796078916, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    FramesPerSecond: 8
+    Loop: 1
+  - Name: Attack
+    Frames:
+    - {fileID: -1152502259, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -709599759, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1518684806, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -928750951, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 2044587848, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 1344943723, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    FramesPerSecond: 12
+    Loop: 0
+  - Name: Guard
+    Frames:
+    - {fileID: -871947570, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 1379981453, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 2138335493, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -2017847116, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1052631911, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1944953376, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -797951898, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -135552252, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 1470119293, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: 1675627863, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    FramesPerSecond: 10
+    Loop: 0
+  - Name: Hit
+    Frames:
+    - {fileID: -1812182507, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1445209370, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    - {fileID: -1364463536, guid: ecc973286eaeaae428cae57a0a68aeb9, type: 3}
+    FramesPerSecond: 10
+    Loop: 0
+  visualScale: 1
+  spriteOffsetY: 0
+  shadowScale: {x: 1.9, y: 0.85}
+  shadowOffsetY: 0.05

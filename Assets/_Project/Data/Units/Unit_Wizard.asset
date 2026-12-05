@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051e7a92e70f776439865f79b853fa51, type: 3}
+  m_Name: Unit_Wizard
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.UnitDataSO
+  unitId: wizard
+  displayName: Mago
+  portrait: {fileID: 2833711274697811677, guid: 63cceead59fd61240b511214872c7206, type: 3}
+  defaultSide: 0
+  maxHp: 135
+  maxMp: 75
+  attack: 14
+  magicAttack: 38
+  defense: 10
+  magicDefense: 24
+  speed: 11
+  weaknesses: 00000000i
+  resistances: 0100000002000000i
+  basicAttack: {fileID: 11400000, guid: a6873f494cefc9c4e9845af233f4868a, type: 2}
+  skills:
+  - {fileID: 11400000, guid: 60fdc27332695bb4eb42a601784bc79c, type: 2}
+  - {fileID: 11400000, guid: d3832926fcad0114e981d20ce8e7b626, type: 2}
+  animationClips:
+  - Name: Idle
+    Frames:
+    - {fileID: -686813632, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -399918574, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 2091862176, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 1260656993, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -2013221769, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1698319068, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    FramesPerSecond: 8
+    Loop: 1
+  - Name: Attack
+    Frames:
+    - {fileID: 1195054995, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -835201506, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -218405221, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1632129660, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 2120561108, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1500500371, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -480847896, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1593979789, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 935710625, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    FramesPerSecond: 12
+    Loop: 0
+  - Name: Cast
+    Frames:
+    - {fileID: -1492436484, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -2094788111, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1985548567, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 1650587532, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 915057571, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 2101264586, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 1248304958, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 510548677, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -398840908, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -866834378, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 187087506, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 2058677094, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 882705623, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 1708230919, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1284251081, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1733335353, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 1286916133, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    FramesPerSecond: 14
+    Loop: 0
+  - Name: Hit
+    Frames:
+    - {fileID: 1474435925, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1157159965, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: -1847553202, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    - {fileID: 2057387137, guid: ff33a72ec39332c4f92885930aca8c69, type: 3}
+    FramesPerSecond: 10
+    Loop: 0
+  visualScale: 1
+  spriteOffsetY: 0
+  shadowScale: {x: 1.75, y: 0.8}
+  shadowOffsetY: 0.05

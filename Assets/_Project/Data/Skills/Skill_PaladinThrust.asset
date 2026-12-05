@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 639267bf1472a2640aa0e3d4f980e832, type: 3}
+  m_Name: Skill_PaladinThrust
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.SkillDataSO
+  skillId: paladin_thrust
+  displayName: Estocada
+  description: "Ataque r\xE1pido com rapieira."
+  icon: {fileID: 0}
+  mpCost: 0
+  category: 0
+  element: 0
+  targetScope: 0
+  power: 1
+  isBasicAttack: 1
+  animationClipName: Attack

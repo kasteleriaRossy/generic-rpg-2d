@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aee0bf27bc361d649b435684da2639f8, type: 3}
+  m_Name: Encounter_BatSwarm6
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.BattleEncounterSO
+  encounterName: 'Enxame: 6 Morcegos Dourados'
+  battleBackground: {fileID: -4178046375966092550, guid: d7f69ccd590a65c4ca8464fcd50b719f, type: 3}
+  backgroundScale: {x: 1.36, y: 0.85}
+  canFlee: 1
+  enemies:
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85
+  - UnitData: {fileID: 11400000, guid: eb267664287d9214299e2b215807db0b, type: 2}
+    UseCustomPosition: 0
+    CustomPosition: {x: 0, y: 0}
+    ScaleMultiplier: 0.85

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051e7a92e70f776439865f79b853fa51, type: 3}
+  m_Name: Unit_YellowBat
+  m_EditorClassIdentifier: Assembly-CSharp::RpgProject.Battle.Data.UnitDataSO
+  unitId: yellow_bat
+  displayName: Morcego Dourado
+  portrait: {fileID: 1618000220, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+  defaultSide: 1
+  maxHp: 85
+  maxMp: 20
+  attack: 22
+  magicAttack: 14
+  defense: 8
+  magicDefense: 10
+  speed: 16
+  weaknesses: 02000000i
+  resistances: 
+  basicAttack: {fileID: 11400000, guid: ea99fd8e39792384da61fef93b7f9c50, type: 2}
+  skills: []
+  animationClips:
+  - Name: Idle
+    Frames:
+    - {fileID: 1618000220, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 32153920, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 1570943755, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: -813230629, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 701206886, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: -1708439500, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    FramesPerSecond: 10
+    Loop: 1
+  - Name: Attack
+    Frames:
+    - {fileID: -2088998375, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 1486613838, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 1453342157, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: -1611727970, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: -2073505695, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 672875861, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 166084829, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 126021792, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 1941240807, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 917417674, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: -793869890, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    FramesPerSecond: 12
+    Loop: 0
+  - Name: Hit
+    Frames:
+    - {fileID: -472316803, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    - {fileID: 1638380376, guid: 9c8d7b8dc6cdfb3418f7b7baa0c70d49, type: 3}
+    FramesPerSecond: 10
+    Loop: 0
+  visualScale: 1
+  spriteOffsetY: 0.7
+  shadowScale: {x: 1.35, y: 0.7}
+  shadowOffsetY: 0

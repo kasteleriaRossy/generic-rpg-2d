@@ -18,6 +18,9 @@ namespace RpgProject.Battle.Visuals
         [Tooltip("Multiplicador de precisão para converter posição Y em Sorting Order.")]
         [SerializeField] private float yPrecision = 10f;
 
+        [Tooltip("Transform de referência no chão para ordenação (evita erro em unidades voadoras).")]
+        [SerializeField] private Transform sortReference;
+
         private SpriteRenderer _spriteRenderer;
 
         private void Awake()
@@ -31,10 +34,11 @@ namespace RpgProject.Battle.Visuals
             UpdateSortingOrder();
         }
 
-        public void Configure(int baseOrder, int offset)
+        public void Configure(int baseOrder, int offset, Transform reference = null)
         {
             baseSortingOrder = baseOrder;
             sortingOffset = offset;
+            sortReference = reference;
             UpdateSortingOrder();
         }
 
@@ -50,7 +54,8 @@ namespace RpgProject.Battle.Visuals
                 return;
             }
 
-            int yOrder = -Mathf.RoundToInt(transform.position.y * yPrecision);
+            float referenceY = sortReference != null ? sortReference.position.y : transform.position.y;
+            int yOrder = -Mathf.RoundToInt(referenceY * yPrecision);
             _spriteRenderer.sortingOrder = baseSortingOrder + yOrder + sortingOffset;
         }
     }
